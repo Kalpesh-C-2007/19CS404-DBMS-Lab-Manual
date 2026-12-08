@@ -37,124 +37,156 @@ HAVING condition;
 ```
 
 **Question 1**
---
--- Paste Question 1 here
 
-```sql
--- Paste your SQL code below for Question 1
+![alt text](image.png)
+
+```
+SELECT
+    strftime('%Y-%m', Date) AS Month,
+    COUNT(*) AS TotalRecords
+FROM MedicalRecords
+GROUP BY strftime('%Y-%m', Date)
+ORDER BY Month;
 ```
 
 **Output:**
 
-![Output1](output.png)
+![alt text](image-1.png)
 
 **Question 2**
----
--- Paste Question 2 here
 
-```sql
--- Paste your SQL code below for Question 2
+![alt text](image-2.png)
+
+```
+SELECT 
+    Medication, 
+    AVG(CAST(SUBSTR(Dosage, 1, INSTR(Dosage, ' ') - 1) AS REAL)) AS AvgDosage
+FROM 
+    Prescriptions
+GROUP BY 
+    Medication
+ORDER BY 
+    Medication ASC;
 ```
 
 **Output:**
 
-![Output2](output.png)
+![alt text](image-3.png)
 
 **Question 3**
----
--- Paste Question 3 here
 
-```sql
--- Paste your SQL code below for Question 3
+![alt text](image-4.png)
+
+```
+UPDATE suppliers
+SET supplier_name = 'A1 Suppliers'
+WHERE supplier_id = 8;
 ```
 
 **Output:**
 
-![Output3](output.png)
+![alt text](image-5.png)
 
 **Question 4**
----
--- Paste Question 4 here
 
-```sql
--- Paste your SQL code below for Question 4
+![alt text](image-6.png)
+
+```
+SELECT name, MAX(income) AS "max(income)"
+FROM employee
+WHERE city = 'California';
 ```
 
 **Output:**
 
-![Output4](output.png)
+![alt text](image-7.png)
 
 **Question 5**
----
--- Paste Question 5 here
 
-```sql
--- Paste your SQL code below for Question 5
+![alt text](image-8.png)
+
+```
+SELECT AVG(income) AS avg_income
+FROM employee
+WHERE name LIKE 'A%';
 ```
 
 **Output:**
 
-![Output5](output.png)
+![alt text](image-9.png)
 
 **Question 6**
----
--- Paste Question 6 here
 
-```sql
--- Paste your SQL code below for Question 6
+![alt text](image-10.png)
+
+```
+SELECT name, LENGTH(name) AS length
+FROM customer
+ORDER BY LENGTH(name) DESC
+LIMIT 1;
 ```
 
 **Output:**
 
-![Output6](output.png)
+![alt text](image-11.png)
 
 **Question 7**
----
--- Paste Question 7 here
 
-```sql
--- Paste your SQL code below for Question 7
+![alt text](image-12.png)
+
+```
+SELECT SUM(inventory) AS total_available_amount
+FROM fruits
+WHERE price > 0.5;
 ```
 
 **Output:**
 
-![Output7](output.png)
+![alt text](image-13.png)
 
 **Question 8**
----
--- Paste Question 8 here
 
-```sql
--- Paste your SQL code below for Question 8
+![alt text](image-14.png)
+
+```
+SELECT (age / 5) * 5 AS age_group,
+       MIN(age)
+FROM customer1
+GROUP BY (age / 5) * 5
+HAVING MIN(age) < 25;
 ```
 
 **Output:**
 
-![Output8](output.png)
+![alt text](image-15.png)
 
 **Question 9**
----
--- Paste Question 9 here
 
-```sql
--- Paste your SQL code below for Question 9
+![alt text](image-16.png)
+
+```
+SELECT age, AVG(income)
+FROM employee
+GROUP BY age
+HAVING AVG(income) BETWEEN 300000 AND 500000;
 ```
 
 **Output:**
 
-![Output9](output.png)
+![alt text](image-17.png)
 
 **Question 10**
----
--- Paste Question 10 here
 
-```sql
--- Paste your SQL code below for Question 10
+![alt text](image-18.png)
+
+```
+DELETE FROM Doctors
+WHERE last_name IS NULL;
 ```
 
 **Output:**
 
-![Output10](output.png)
+![alt text](image-19.png)
 
 
 ## RESULT

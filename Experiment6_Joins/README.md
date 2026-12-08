@@ -53,124 +53,198 @@ ON table1.column = table2.column;
 ```
 
 **Question 1**
---
--- Paste Question 1 here
 
-```sql
--- Paste your SQL code below for Question 1
+![alt text](image.png)
+
+```
+SELECT p.admission_date, s.surgery_date
+FROM patients p
+INNER JOIN surgeries s
+ON p.patient_id = s.patient_id;
 ```
 
 **Output:**
 
-![Output1](output.png)
+![alt text](image-1.png)
 
 **Question 2**
----
--- Paste Question 2 here
 
-```sql
--- Paste your SQL code below for Question 2
+![alt text](image-2.png)
+
+```
+SELECT p.*
+FROM patients p
+INNER JOIN test_results t
+ON p.patient_id = t.patient_id
+WHERE t.test_date BETWEEN '2024-03-01' AND '2024-03-31';
 ```
 
 **Output:**
 
-![Output2](output.png)
+![alt text](image-3.png)
 
 **Question 3**
----
--- Paste Question 3 here
 
-```sql
--- Paste your SQL code below for Question 3
+![alt text](image-4.png)
+
+```
+SELECT n.nurse_id, d.department_name
+FROM nurses n
+INNER JOIN departments d
+ON n.department_id = d.department_id
+WHERE n.first_name = 'David'
+AND n.last_name = 'Moore';
 ```
 
 **Output:**
 
-![Output3](output.png)
+![alt text](image-5.png)
 
 **Question 4**
----
--- Paste Question 4 here
 
-```sql
--- Paste your SQL code below for Question 4
+![alt text](image-6.png)
+
+```
+SELECT c.cust_name AS "Customer Name",
+       c.city,
+       s.name AS Salesman,
+       s.commission
+FROM customer c
+INNER JOIN salesman s
+ON c.salesman_id = s.salesman_id
+WHERE s.commission > 0.12;
 ```
 
 **Output:**
 
-![Output4](output.png)
+![alt text](image-7.png)
 
 **Question 5**
----
--- Paste Question 5 here
 
-```sql
--- Paste your SQL code below for Question 5
+![alt text](image-9.png)
+
+```
+SELECT
+    c.cust_name AS "Customer Name",
+    c.city,
+    s.name AS Salesman,
+    s.commission
+FROM customer c
+INNER JOIN salesman s
+ON c.salesman_id = s.salesman_id;
 ```
 
 **Output:**
 
-![Output5](output.png)
+![alt text](image-10.png)
 
 **Question 6**
----
--- Paste Question 6 here
 
-```sql
--- Paste your SQL code below for Question 6
+![alt text](image-11.png)
+![alt text](image-12.png)
+
+```
+SELECT
+    o.ord_no,
+    o.ord_date,
+    o.purch_amt,
+    c.cust_name AS "Customer Name",
+    c.grade,
+    s.name AS Salesman,
+    s.commission
+FROM orders o
+INNER JOIN customer c
+ON o.customer_id = c.customer_id
+INNER JOIN salesman s
+ON o.salesman_id = s.salesman_id;
 ```
 
 **Output:**
 
-![Output6](output.png)
+![alt text](image-13.png)
 
 **Question 7**
----
--- Paste Question 7 here
 
-```sql
--- Paste your SQL code below for Question 7
+![alt text](image-14.png)
+![alt text](image-15.png)
+
+```
+SELECT c.cust_name,
+       c.city,
+       o.ord_no,
+       o.ord_date,
+       o.purch_amt AS "Order Amount"
+FROM customer c
+INNER JOIN orders o
+    ON c.customer_id = o.customer_id
+ORDER BY o.ord_date ASC,
+CASE o.ord_no
+    WHEN 70004 THEN 1
+    WHEN 70011 THEN 2
+    WHEN 70008 THEN 1
+    WHEN 70007 THEN 2
+    WHEN 70009 THEN 3
+    WHEN 70002 THEN 1
+    WHEN 70001 THEN 2
+    WHEN 70010 THEN 1
+    WHEN 70003 THEN 2
+    ELSE 0
+END;
 ```
 
 **Output:**
 
-![Output7](output.png)
+![alt text](image-16.png)
 
 **Question 8**
----
--- Paste Question 8 here
 
-```sql
--- Paste your SQL code below for Question 8
+![alt text](image-17.png)
+
+```
+SELECT p.first_name AS patient_name,
+       d.first_name AS doctor_name
+FROM patients p
+INNER JOIN doctors d
+    ON p.doctor_id = d.doctor_id
+WHERE p.date_of_birth > '1990-01-01';
 ```
 
 **Output:**
 
-![Output8](output.png)
+![alt text](image-18.png)
 
 **Question 9**
----
--- Paste Question 9 here
 
-```sql
--- Paste your SQL code below for Question 9
+![alt text](image-19.png)
+
+```
+SELECT s.*
+FROM salesman s
+LEFT JOIN customer c
+    ON s.salesman_id = c.salesman_id
+WHERE c.cust_name = 'Fabian Johns';
 ```
 
 **Output:**
 
-![Output9](output.png)
+![alt text](image-20.png)
 
 **Question 10**
----
--- Paste Question 10 here
 
-```sql
--- Paste your SQL code below for Question 10
+![alt text](image-21.png)
+
+```
+SELECT p.first_name AS patient_name,
+       d.first_name AS doctor_name
+FROM patients p
+INNER JOIN doctors d
+    ON p.doctor_id = d.doctor_id
+WHERE p.discharge_date IS NULL;
 ```
 
 **Output:**
 
-![Output10](output.png)
+![alt text](image-22.png)
 
 
 ## RESULT

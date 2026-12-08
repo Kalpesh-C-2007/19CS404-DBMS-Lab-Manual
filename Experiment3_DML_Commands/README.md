@@ -46,124 +46,141 @@ Used to retrieve records from a table.
 SELECT column1, column2 FROM table_name WHERE condition;
 ```
 **Question 1**
---
--- Paste Question 1 here
 
-```sql
--- Paste your SQL code below for Question 1
+![alt text](image.png)
+
+```
+UPDATE PRODUCTS
+SET sell_price = ROUND(sell_price * 1.10)
+WHERE supplier_id = 6;
 ```
 
 **Output:**
 
-![Output1](output.png)
+![alt text](image-1.png)
 
 **Question 2**
----
--- Paste Question 2 here
 
-```sql
--- Paste your SQL code below for Question 2
+![alt text](image-2.png)
+
+```
+UPDATE customer
+SET grade = 5
+WHERE city = 'Chennai';
 ```
 
 **Output:**
 
-![Output2](output.png)
+![alt text](image-3.png)
 
 **Question 3**
----
--- Paste Question 3 here
 
-```sql
--- Paste your SQL code below for Question 3
+![alt text](image-4.png)
+
+```
+UPDATE Products
+SET quantity = quantity * 1.10;
 ```
 
 **Output:**
 
-![Output3](output.png)
+![alt text](image-5.png)
 
 **Question 4**
----
--- Paste Question 4 here
 
-```sql
--- Paste your SQL code below for Question 4
+![alt text](image-6.png)
+
+```
+UPDATE products
+SET availability = availability * 2
+WHERE product_id = 1;
 ```
 
 **Output:**
 
-![Output4](output.png)
+![alt text](image-7.png)
 
 **Question 5**
----
--- Paste Question 5 here
 
-```sql
--- Paste your SQL code below for Question 5
+![alt text](image-8.png)
+
+```
+UPDATE purchases
+SET per_unit_price = 25,
+    total_price = quantity * 25
+WHERE purchase_date = '2022-08-15'
+AND product_id = 12;
 ```
 
 **Output:**
 
-![Output5](output.png)
+![alt text](image-9.png)
 
 **Question 6**
----
--- Paste Question 6 here
 
-```sql
--- Paste your SQL code below for Question 6
+![alt text](image-10.png)
+
+```
+DELETE FROM customer
+WHERE GRADE % 2 = 1;
 ```
 
 **Output:**
 
-![Output6](output.png)
+![alt text](image-11.png)
 
 **Question 7**
----
--- Paste Question 7 here
 
-```sql
--- Paste your SQL code below for Question 7
+![alt text](image-12.png)
+
+```
+DELETE FROM customer
+WHERE AGENT_CODE IN ('A003', 'A008');
 ```
 
 **Output:**
 
-![Output7](output.png)
+![alt text](image-13.png)
 
 **Question 8**
----
--- Paste Question 8 here
 
-```sql
--- Paste your SQL code below for Question 8
+![alt text](image-14.png)
+
+```
+DELETE FROM Doctors
+WHERE specialization = 'Pediatrics'
+AND first_name = 'Michael';
 ```
 
 **Output:**
 
-![Output8](output.png)
+![alt text](image-15.png)
 
 **Question 9**
----
--- Paste Question 9 here
 
-```sql
--- Paste your SQL code below for Question 9
+![alt text](image-16.png)
+
+```
+DELETE FROM customer
+WHERE CUST_NAME LIKE '%Holmes%';
 ```
 
 **Output:**
 
-![Output9](output.png)
+![alt text](image-17.png)
 
 **Question 10**
----
--- Paste Question 10 here
 
-```sql
--- Paste your SQL code below for Question 10
+![alt text](image-18.png)
+
+```
+DELETE FROM Doctors
+WHERE doctor_id = 1;
 ```
 
 **Output:**
 
-![Output10](output.png)
+![alt text](image-19.png)
 
 ## RESULT
 Thus, the SQL queries to implement DML commands have been executed successfully.
